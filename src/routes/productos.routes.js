@@ -1,13 +1,12 @@
 import { Router } from 'express';
 
-import Producto from '../models/producto.model.js';
+import Producto from '../models/Producto.model.js';
 
 const router = Router();
 
 
-// Get all products
+//GET ALL PRODUCTS
 router.get('/', async (req, res) => {
-    
     try {
         let productos = await Producto.findAll();
         res.json({
@@ -22,7 +21,8 @@ router.get('/', async (req, res) => {
     }
 });
 
-//Get products by Id
+
+//GET PRODUCT BY ID
 router.get('/:id', async (req, res) => {
     try {
         let id = req.params.id;
@@ -44,29 +44,64 @@ router.get('/:id', async (req, res) => {
     }
 });
 
-//Create a new product
+
+//CREATE A NEW PRODUCT
 router.post('/', async (req, res) => {
     try {
-        
+
         let {title, price, description, category, image} = req.body;
 
         let nuevoProducto = new Producto(title, price, description, category, image);
 
         await nuevoProducto.save();
+        
         res.status(201).json({
-            message: `Producto creado correctamente con id ${nuevoProducto.id}`
+            message: `Producto creado correctamente con id: ${nuevoProducto.id}`
         })
 
     } catch (error) {
-      res.status(500).json({
-        message: error.message,
-      })
+        res.status(500).json({
+            message: error.message,
+        })
     }
 });
 
-//Update a product using Id
 
-//Delete a product by Id
+//UPDATE A PRODUCT USING ID
+
+router.put('/:id', async (req, res) => {
+    try {
+
+        let id = req.params.id;
+        let {title, price, description, category, image} = req.body;
+
+        let producto = await Producto.findById(id);
+
+        if(!producto){
+            return res.status(404).json({message: `No existe un producto con id: ${id}.`});
+        }
+
+        producto.title = title;
+        producto.price = price;
+        producto.description = description;
+        producto.category = category;
+        producto.image = image;
+
+        await producto.update();
+
+        res.status(201).json({
+            message: `Se actualizó correctamente el producto con id: ${producto.id}`
+        })
+
+    } catch (error) {
+        res.status(500).json({
+            message: error.message,
+        })
+    }
+});
+
+
+//DELETE A PRODUCT BY ID
 
 router.delete('/:id', async (req, res) => {
     try {
@@ -75,12 +110,13 @@ router.delete('/:id', async (req, res) => {
         let respuesta = await Producto.deleteById(id);
 
         if(!respuesta){
-            return res.status(404).json({message: `No existe un producto con id: ${id}`});
+            return res.status(404).json({message: `No existe un producto con id: ${id}.`});
         }
 
         res.json({
-            message: `Se ha eliminado correctamente el producto con id: ${id}`
+            message: `se ha eliminado correctamente al producto con id: ${id}`
         });
+
 
     } catch (error) {
         res.status(500).json({
@@ -88,5 +124,10 @@ router.delete('/:id', async (req, res) => {
         })
     }
 });
+
+
+
+
+
 
 export default router;

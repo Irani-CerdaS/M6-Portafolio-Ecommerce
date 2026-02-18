@@ -190,5 +190,21 @@
         "description": "description producto 1",
         "category": "men's clothing",
         "image": "https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png"
+    },
+    {
+        "id": "ea5b4391-f3e8-454c-ab77-2a50c205f4f1",
+        "title": "Producto 2",
+        "price": 109.95,
+        "description": "description producto 2",
+        "category": "men's clothing",
+        "image": "https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png"
+    },
+    {
+        "id": "3fa0609c-05c9-4ddb-a9ae-6d59bf1196f5",
+        "title": "Producto 2",
+        "price": 109.95,
+        "description": "description producto 2",
+        "category": "men's clothing",
+        "image": "https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png"
     }
 ]

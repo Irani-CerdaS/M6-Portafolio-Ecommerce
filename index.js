@@ -13,7 +13,7 @@ app.listen(PORT, () => {
 
 //MIDDLEWARES GENERALES
 app.use(express.json());
-app.use(express.urlencoded({extended:true})),
+app.use(express.urlencoded({extended:true}));
 
 //RUTAS DE FRONTEND
 
