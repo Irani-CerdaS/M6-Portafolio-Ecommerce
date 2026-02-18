@@ -5,7 +5,7 @@ import Producto from '../models/producto.model.js';
 const router = Router();
 
 
-
+// Get all products
 router.get('/', async (req, res) => {
     
     try {
@@ -22,6 +22,7 @@ router.get('/', async (req, res) => {
     }
 });
 
+//Get products by Id
 router.get('/:id', async (req, res) => {
     try {
         let id = req.params.id;
@@ -43,6 +44,7 @@ router.get('/:id', async (req, res) => {
     }
 });
 
+//Create a new product
 router.post('/', async (req, res) => {
     try {
         
@@ -62,5 +64,29 @@ router.post('/', async (req, res) => {
     }
 });
 
+//Update a product using Id
+
+//Delete a product by Id
+
+router.delete('/:id', async (req, res) => {
+    try {
+        let id = req.params.id;
+
+        let respuesta = await Producto.deleteById(id);
+
+        if(!respuesta){
+            return res.status(404).json({message: `No existe un producto con id: ${id}`});
+        }
+
+        res.json({
+            message: `Se ha eliminado correctamente el producto con id: ${id}`
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: error.message,
+        })
+    }
+});
 
 export default router;
